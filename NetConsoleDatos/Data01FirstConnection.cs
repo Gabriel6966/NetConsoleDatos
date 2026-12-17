@@ -49,6 +49,22 @@ namespace NetConsoleDatos
             this.connection.Close();
             Debug.WriteLine("Conexion cerrada");
         }
-        
+
+        public void LeerDatos()
+        { 
+            string sql = "SELECT * FROM EMP";
+            this.command.Connection = this.connection;
+            this.command.CommandType = System.Data.CommandType.Text;
+            this.command.CommandText = sql;
+            this.reader = this.command.ExecuteReader();
+            //Recorremos el objeto reader para mostrar los datos de la tabla EMP
+            while (this.reader.Read())
+            {
+                Console.WriteLine($"EmpNo: {this.reader["EMP_NO"]}, Apellido: {this.reader["APELLIDO"]}, Oficio: {this.reader["OFICIO"]}");
+            }
+            //Cerramos el objeto reader
+            this.reader.Close();
+        }
+
     }
 }
