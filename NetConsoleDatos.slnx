@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="NetConsoleDatos/NetConsoleDatos.csproj" />
+  <Project Path="WinFormsApp1/WinFormsApp1.csproj" Id="6b5f63f4-4a51-46ca-885b-1353b87bbe48" />
 </Solution>
