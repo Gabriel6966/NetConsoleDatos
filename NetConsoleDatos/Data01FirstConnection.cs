@@ -64,6 +64,9 @@ namespace NetConsoleDatos
             }
             //Cerramos el objeto reader
             this.reader.Close();
+
+            //Las columnas se leen con for
+            //y las filas con while
         }
 
     }
