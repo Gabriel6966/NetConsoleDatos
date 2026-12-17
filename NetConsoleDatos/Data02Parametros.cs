@@ -32,7 +32,7 @@ namespace NetConsoleDatos
         }
 
         //Mediante un metodo buscamos empleados de un departamento que pedimos por teclado
-        public void BuscarEmpleados()
+        /*public void BuscarEmpleados()
         {
             //Buscador para mostrar los empleados de un departamento que pidamos por teclado
             Console.WriteLine("Introduce el numero de departamento");
@@ -53,18 +53,53 @@ namespace NetConsoleDatos
             //Asignamos la consulta al objeto command
             this.command.CommandText = sql;
             //Ejecutamos la consulta y obtenemos el objeto reader
+
+            //En caso de que se ejecute la consulta varias veces, debemos cerrar el objeto reader antes de volver a ejecutar la consulta
+
             this.reader = this.command.ExecuteReader();
+
+
             //Recorremos el objeto reader para mostrar los datos de la tabla por el departamento que hemos pedido por teclado
             while (this.reader.Read())
             {
                 Console.WriteLine($"Empleado: {this.reader["APELLIDO"]}, Salario: {this.reader["SALARIO"]}");
             }
-            //Cerramos el objeto reader
-            this.reader.Close();
+
             //Limpiamos los parametros del objeto command
             this.command.Parameters.Clear();
+
+            //Cerramos el objeto reader
+            this.reader.Close();
+  
             //Cerramos la conexion
             this.connection.Close();
         }
+        */
+
+
+        //Metodo con async
+        public async Task BuscarEmpleadoAsync(int dato) {
+
+            string sql = "SELECT * FROM EMP WHERE DEPT_NO = @DEPTNO";
+            this.command.Parameters.AddWithValue("@DEPTNO", dato);
+            this.command.Connection = this.connection;
+            this.command.CommandType = System.Data.CommandType.Text;
+            this.command.CommandText = sql;
+
+            await this.connection.OpenAsync();
+            this.reader = await this.command.ExecuteReaderAsync();
+            //Recorremos el objeto reader para mostrar los datos de la tabla por el departamento que hemos pedido por teclado
+            while (await this.reader.ReadAsync())
+            {
+                Console.WriteLine($"Empleado: {this.reader["APELLIDO"]}, Salario: {this.reader["SALARIO"]}");
+            }
+            //Cerramos parametros, reader y conexion
+            this.command.Parameters.Clear();
+            await this.reader.CloseAsync();
+            await this.connection.CloseAsync();
+
         }
+
+
+    }
     }
