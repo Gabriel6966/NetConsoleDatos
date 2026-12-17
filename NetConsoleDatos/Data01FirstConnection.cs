@@ -18,15 +18,20 @@ namespace NetConsoleDatos
         public Data01FirstConnection()
         {
             this.connectionString = @"Data Source=LOCALHOST\DEVELOPER;Initial Catalog=HOSPITAL;Persist Security Info=True;User ID=sa;Password=Admin123;Trust Server Certificate=True";
-            this.connection = new SqlConnection();
+            this.connection = new SqlConnection(this.connectionString);
             this.command = new SqlCommand();
         }
 
         public void Conectar()
         {
-            this.connection.ConnectionString = this.connectionString;
-            this.connection.Open();
-            Console.WriteLine("Conexion abierta");
+            if(this.connection.State == System.Data.ConnectionState.Open)
+            {
+                Console.WriteLine("La conexion ya estaba abierta");
+            }
+            else
+            {
+                this.connection.Open();
+            }
         }
 
         public void Desconectar()
